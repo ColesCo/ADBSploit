@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escritorio Narrativo IA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="desktop" id="desktop">
+      <section class="desktop-icons">
+        <button class="desktop-icon" data-open="femaleWindow" title="Abrir chat femenino">
+          <span class="icon-glyph">💬</span>
+          <span>Chat Femenino</span>
+        </button>
+        <button class="desktop-icon" data-open="maleWindow" title="Abrir chat masculino">
+          <span class="icon-glyph">💬</span>
+          <span>Chat Masculino</span>
+        </button>
+        <button class="desktop-icon" data-open="noteWindow" title="Abrir bloc de notas">
+          <span class="icon-glyph">📝</span>
+          <span>Bloc de notas</span>
+        </button>
+      </section>
+
+      <section class="window visible" id="femaleWindow" style="left: 48px; top: 110px">
+        <header class="window-titlebar drag-handle">
+          <span>Chat Femenino</span>
+          <div class="window-actions">
+            <button class="win-btn" data-minimize="femaleWindow">_</button>
+            <button class="win-btn" data-close="femaleWindow">×</button>
+          </div>
+        </header>
+        <div class="window-content">
+          <div class="chat-log" id="femaleLog"></div>
+          <div class="chat-inputs">
+            <input id="femaleInput" type="text" placeholder="Escribe un mensaje..." />
+            <button data-send="female">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="window visible" id="maleWindow" style="left: 500px; top: 110px">
+        <header class="window-titlebar drag-handle">
+          <span>Chat Masculino</span>
+          <div class="window-actions">
+            <button class="win-btn" data-minimize="maleWindow">_</button>
+            <button class="win-btn" data-close="maleWindow">×</button>
+          </div>
+        </header>
+        <div class="window-content">
+          <div class="chat-log" id="maleLog"></div>
+          <div class="chat-inputs">
+            <input id="maleInput" type="text" placeholder="Escribe un mensaje..." />
+            <button data-send="male">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="window visible" id="noteWindow" style="left: 960px; top: 150px; width: 320px; min-height: 250px">
+        <header class="window-titlebar drag-handle">
+          <span>Bloc de notas</span>
+          <div class="window-actions">
+            <button class="win-btn" data-minimize="noteWindow">_</button>
+            <button class="win-btn" data-close="noteWindow">×</button>
+          </div>
+        </header>
+        <div class="window-content notes">
+          <textarea readonly>Busca el final de esta historia.</textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="taskbar">
+      <div class="taskbar-left">
+        <span class="badge">Escritorio IA</span>
+      </div>
+      <div class="taskbar-center">
+        <label for="apiKey">OpenAI API Key:</label>
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+        <button id="saveKey">Guardar</button>
+        <span id="status">Sin conexión</span>
+      </div>
+      <div class="taskbar-right" id="clock"></div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
