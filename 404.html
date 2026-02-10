@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirigiendo…</title>
+    <script>
+      (function () {
+        const candidates = [
+          './index.html',
+          '/index.html',
+          './public/index.html',
+          '/public/index.html',
+          './web/index.html',
+          '/web/index.html',
+        ];
+
+        let idx = 0;
+        function goNext() {
+          if (idx >= candidates.length) {
+            document.getElementById('msg').textContent =
+              'No se pudo redirigir automáticamente. Prueba abrir /index.html o /public/index.html';
+            return;
+          }
+          const target = candidates[idx++];
+          window.location.replace(target);
+        }
+
+        setTimeout(goNext, 50);
+      })();
+    </script>
+  </head>
+  <body>
+    <p id="msg">Redirigiendo al escritorio…</p>
+    <p>Si no funciona: <a href="/index.html">/index.html</a> | <a href="/public/index.html">/public/index.html</a> | <a href="/web/index.html">/web/index.html</a></p>
+  </body>
+</html>
